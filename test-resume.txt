@@ -1,0 +1,19 @@
+Python開発者として5年の経験があります。
+主にDjangoとFastAPIを使用したWebアプリケーション開発に従事してきました。
+
+【技術スキル】
+- Python: Django, FastAPI, Flask
+- フロントエンド: React.js, TypeScript, HTML/CSS
+- データベース: PostgreSQL, MySQL, MongoDB
+- クラウド: AWS (EC2, S3, RDS, Lambda)
+- インフラ: Docker, Kubernetes, CI/CD
+- その他: Git, Linux, API設計
+
+【プロジェクト経験】
+- ECサイトのバックエンドAPI開発 (2年)
+- SaaSプラットフォームの設計・開発 (1.5年)
+- チームリード経験 (6ヶ月)
+
+【保有資格】
+- AWS Solutions Architect Associate
+- 基本情報技術者試験
