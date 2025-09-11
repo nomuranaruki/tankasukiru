@@ -83,22 +83,28 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 ### 4. API キーの取得方法
 
-#### OpenAI API (推奨)
+#### 🤗 Hugging Face API (推奨・無料)
+1. [Hugging Face](https://huggingface.co/join)でアカウント作成
+2. [Access Tokens](https://huggingface.co/settings/tokens)でトークン生成
+3. `HUGGINGFACE_API_KEY`に設定
+4. **料金**: 月1000回まで無料
+
+#### 📊 Alpha Vantage API (設定済み)
+- **APIキー**: `5PK08CSGU1HIMZBC`（既に設定済み）
+- **機能**: 市場データ・金融データ分析
+- **料金**: 日500回まで無料
+
+#### OpenAI API (オプション)
 1. [OpenAI Platform](https://platform.openai.com/)にアクセス
 2. アカウント作成/ログイン
 3. API Keysページでキーを生成
 4. `OPENAI_API_KEY`に設定
 
-#### Anthropic Claude API (代替)
+#### Anthropic Claude API (オプション)
 1. [Anthropic Console](https://console.anthropic.com/)にアクセス
 2. アカウント作成/ログイン  
 3. APIキーを生成
 4. `ANTHROPIC_API_KEY`に設定
-
-#### Indeed API (オプション - より高精度な分析)
-1. [Indeed Publisher](https://www.indeed.com/publisher)に登録
-2. Publisher IDを取得
-3. `INDEED_API_KEY`に設定
 
 ### 5. 開発サーバーの起動
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { MarketValueAssessment, ApiResponse } from '@/types'
-import { performAccurateMarketAssessment } from '@/lib/services/accurateAnalysisService'
+import { enhancedLLMService } from '@/lib/services/enhancedLLMService'
 
 /**
  * スキルシート査定APIエンドポイント
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
     const fileContent = await extractTextFromFile(file)
     
     // 統合分析サービスを使用した高精度査定
-    const assessment = await performAccurateMarketAssessment(fileContent)
+    const assessment = await enhancedLLMService.assessMarketValue(fileContent)
     
     return NextResponse.json({
       success: true,

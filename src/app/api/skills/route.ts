@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { SkillAnalysisResponse, ApiResponse } from '@/types'
-import { performAccurateSkillAnalysis } from '@/lib/services/accurateAnalysisService'
+import { enhancedLLMService } from '@/lib/services/enhancedLLMService'
 
 /**
  * スキル分析APIエンドポイント
@@ -30,7 +30,7 @@ export async function GET(request: NextRequest): Promise<NextResponse<ApiRespons
     }
     
     // 統合分析サービスを使用した高精度分析
-    const skillAnalysis = await performAccurateSkillAnalysis(targetSalary)
+    const skillAnalysis = await enhancedLLMService.generateSkillAnalysis(targetSalary)
     
     return NextResponse.json({
       success: true,

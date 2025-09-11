@@ -14,6 +14,21 @@ export function Header() {
           AIスキル査定&単価アシスタント
         </span>
       </Link>
+      
+      <nav className="hidden md:flex items-center space-x-6">
+        <Link 
+          href="/api-setup" 
+          className="text-sm text-slate-300 hover:text-white transition-colors duration-200"
+        >
+          🤗 API設定
+        </Link>
+        <Link 
+          href="/api-test" 
+          className="text-sm text-slate-300 hover:text-white transition-colors duration-200"
+        >
+          🧪 テスト
+        </Link>
+      </nav>
     </header>
   )
 }

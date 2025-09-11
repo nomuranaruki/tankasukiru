@@ -4,7 +4,7 @@
  */
 
 import { SkillAnalysisResponse, MarketValueAssessment, MarketDataSource } from '@/types'
-import { analyzeSkillsFromSalaryWithLLM, assessMarketValueWithLLM } from './llmService'
+import { enhancedLLMService } from './enhancedLLMService'
 import { fetchRealMarketData, analyzeSkillDemandTrend } from './marketDataService'
 
 /**
@@ -13,7 +13,7 @@ import { fetchRealMarketData, analyzeSkillDemandTrend } from './marketDataServic
 export async function performAccurateSkillAnalysis(targetSalary: number): Promise<SkillAnalysisResponse> {
   try {
     // LLMによる基本分析
-    const llmAnalysis = await analyzeSkillsFromSalaryWithLLM(targetSalary)
+    const llmAnalysis = await enhancedLLMService.generateSkillAnalysis(targetSalary)
     
     // 市場データで補強
     const skillNames = llmAnalysis.skills.map(skill => skill.name)
@@ -73,7 +73,7 @@ export async function performAccurateSkillAnalysis(targetSalary: number): Promis
     console.error('Accurate analysis error:', error)
     
     // フォールバック: LLM分析のみ
-    return await analyzeSkillsFromSalaryWithLLM(targetSalary)
+    return await enhancedLLMService.generateSkillAnalysis(targetSalary)
   }
 }
 
@@ -83,7 +83,7 @@ export async function performAccurateSkillAnalysis(targetSalary: number): Promis
 export async function performAccurateMarketAssessment(skillSheetContent: string): Promise<MarketValueAssessment> {
   try {
     // LLMによる基本査定
-    const llmAssessment = await assessMarketValueWithLLM(skillSheetContent)
+    const llmAssessment = await enhancedLLMService.assessMarketValue(skillSheetContent)
     
     // スキルシートからキーワード抽出
     const extractedSkills = extractSkillKeywords(skillSheetContent)
@@ -160,7 +160,7 @@ export async function performAccurateMarketAssessment(skillSheetContent: string)
     console.error('Accurate assessment error:', error)
     
     // フォールバック: LLM査定のみ
-    return await assessMarketValueWithLLM(skillSheetContent)
+    return await enhancedLLMService.assessMarketValue(skillSheetContent)
   }
 }
 
